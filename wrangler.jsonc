@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pedimath-web",
+  // The account that owns pedimath.com, so a deploy with another login fails. Not a secret.
+  "account_id": "531a625a750fb2a83e1f8f448aa8fbfd",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-08-05",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    // Serve files only at their exact path, as Next.js does (keeps the Search Console .html file).
+    "html_handling": "none",
+    "not_found_handling": "none",
+    // The Worker runs first so its host and https redirects also cover robots.txt, images, etc.
+    // Hashed build files skip it.
+    "run_worker_first": ["/*", "!/_next/static/*"]
+  },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "pedimath-web" }],
+  "observability": { "enabled": true }
+}

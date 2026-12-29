@@ -9,11 +9,17 @@ import {
 } from "@/lib/structured-data";
 import { CorrectedAgeForm } from "./CorrectedAgeForm";
 const route = "/calculators/corrected-age-calculator";
-export async function generateMetadata({
-  params: { locale = "en" },
-}: {
-  params: { locale?: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ locale?: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
+
+  const {
+    locale = "en"
+  } = params;
+
   const t = await getTranslations({
     locale,
     namespace: "CorrectedAgeCalculator",
@@ -40,11 +46,17 @@ export async function generateMetadata({
           ],
   });
 }
-export default async function CorrectedAgePage({
-  params: { locale = "en" },
-}: {
-  params: { locale?: string };
-}) {
+export default async function CorrectedAgePage(
+  props: {
+    params: Promise<{ locale?: string }>;
+  }
+) {
+  const params = await props.params;
+
+  const {
+    locale = "en"
+  } = params;
+
   const t = await getTranslations({
     locale,
     namespace: "CorrectedAgeCalculator",

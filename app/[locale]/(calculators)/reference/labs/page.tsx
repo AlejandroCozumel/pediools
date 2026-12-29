@@ -2,7 +2,8 @@ import { Metadata } from "next";
 import { getSeoMetadata } from "@/lib/seo";
 import { uniqueLabReferenceTests } from "@/lib/pediatric-reference-data";
 
-export async function generateMetadata({ params }: { params: { locale?: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ locale?: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const locale = params.locale === "es" ? "es" : "en";
   return getSeoMetadata({
     title: locale === "es" ? "Rangos de laboratorio pediátrico" : "Pediatric Laboratory Reference Ranges",
@@ -17,7 +18,13 @@ export async function generateMetadata({ params }: { params: { locale?: string }
   });
 }
 
-export default function LabReferenceIndex({ params: { locale = "en" } }: { params: { locale?: string } }) {
+export default async function LabReferenceIndex(props: { params: Promise<{ locale?: string }> }) {
+  const params = await props.params;
+
+  const {
+    locale = "en"
+  } = params;
+
   const normalizedLocale = locale === "es" ? "es" : "en";
   const groupedTests = uniqueLabReferenceTests.reduce<Record<string, typeof uniqueLabReferenceTests>>((groups, test) => {
     (groups[test.categoryKey] ||= []).push(test);

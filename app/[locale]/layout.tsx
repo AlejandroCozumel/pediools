@@ -21,6 +21,10 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+// Always render per request: the calculators default to today's date, which a
+// prerendered page would freeze at build time.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: {
     template: "%s | PediMath",
@@ -37,13 +41,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
-  children,
-  params: { locale },
-}: {
-  children: React.ReactNode;
-  params: { locale: string };
-}) {
+export default async function RootLayout(
+  props: {
+    children: React.ReactNode;
+    params: Promise<{ locale: string }>;
+  }
+) {
+  const params = await props.params;
+
+  const {
+    locale
+  } = params;
+
+  const {
+    children
+  } = props;
+
   // Validate locale
   if (!routing.locales.includes(locale as any)) {
     notFound();

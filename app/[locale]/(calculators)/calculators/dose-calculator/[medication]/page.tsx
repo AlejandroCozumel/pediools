@@ -17,7 +17,7 @@ import { locales } from "@/lib/sitemap-data";
 import { DoseMethodSelector } from "../DoseMethodSelector";
 
 type MedicationPageProps = {
-  params: { locale: string; medication: string };
+  params: Promise<{ locale: string; medication: string }>;
 };
 
 export function generateStaticParams() {
@@ -26,9 +26,8 @@ export function generateStaticParams() {
   );
 }
 
-export async function generateMetadata({
-  params,
-}: MedicationPageProps): Promise<Metadata> {
+export async function generateMetadata(props: MedicationPageProps): Promise<Metadata> {
+  const params = await props.params;
   const medication = getMedicationById(params.medication);
   if (!medication) return {};
 
@@ -55,9 +54,8 @@ export async function generateMetadata({
   });
 }
 
-export default async function MedicationDosePage({
-  params,
-}: MedicationPageProps) {
+export default async function MedicationDosePage(props: MedicationPageProps) {
+  const params = await props.params;
   const medication = getMedicationById(params.medication);
   if (!medication) notFound();
 

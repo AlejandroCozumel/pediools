@@ -7,7 +7,8 @@ import { getSeoMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-export const generateMetadata = async ({ params }: { params: { locale?: string } }): Promise<Metadata> => {
+export const generateMetadata = async (props: { params: Promise<{ locale?: string }> }): Promise<Metadata> => {
+  const params = await props.params;
   const locale = params?.locale || "en";
   const t = await getTranslations({ locale, namespace: "BloodPressureCalculator" });
   return getSeoMetadata({
@@ -23,7 +24,13 @@ export const generateMetadata = async ({ params }: { params: { locale?: string }
   });
 };
 
-const BloodPressureCalculator = ({ params: { locale = "en" } }: { params: { locale?: string } }) => {
+const BloodPressureCalculator = async (props: { params: Promise<{ locale?: string }> }) => {
+  const params = await props.params;
+
+  const {
+    locale = "en"
+  } = params;
+
   const url = `https://www.pedimath.com/${locale}/calculators/blood-pressure-calculator`;
   const title = locale === "es" ? "Calculadora de presion arterial pediatrica" : "Pediatric Blood Pressure Calculator";
   return (

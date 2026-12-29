@@ -5,7 +5,8 @@ import { getSeoMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-export const generateMetadata = async ({ params }: { params: { locale?: string } }): Promise<Metadata> => {
+export const generateMetadata = async (props: { params: Promise<{ locale?: string }> }): Promise<Metadata> => {
+  const params = await props.params;
   const locale = params?.locale || "en";
   const t = await getTranslations({ locale, namespace: "CalculatorsList" });
   return getSeoMetadata({

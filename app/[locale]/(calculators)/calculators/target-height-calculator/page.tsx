@@ -11,11 +11,17 @@ import { TargetHeightForm } from "./TargetHeightForm";
 import { yearlyHeightReference } from "@/lib/calculations/height-growth";
 
 const route = "/calculators/target-height-calculator";
-export async function generateMetadata({
-  params: { locale = "en" },
-}: {
-  params: { locale?: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ locale?: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
+
+  const {
+    locale = "en"
+  } = params;
+
   const t = await getTranslations({
     locale,
     namespace: "TargetHeightCalculator",
@@ -45,11 +51,17 @@ export async function generateMetadata({
   });
 }
 
-export default async function TargetHeightPage({
-  params: { locale = "en" },
-}: {
-  params: { locale?: string };
-}) {
+export default async function TargetHeightPage(
+  props: {
+    params: Promise<{ locale?: string }>;
+  }
+) {
+  const params = await props.params;
+
+  const {
+    locale = "en"
+  } = params;
+
   const t = await getTranslations({
     locale,
     namespace: "TargetHeightCalculator",

@@ -4,6 +4,9 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Next 15 streams metadata into <body> for most user agents, where Google ignores
+  // the canonical tag. Treating every agent as HTML-limited keeps it all in <head>.
+  htmlLimitedBots: /.*/,
   async headers() {
     return [
       {

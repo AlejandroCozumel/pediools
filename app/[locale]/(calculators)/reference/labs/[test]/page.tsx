@@ -9,7 +9,7 @@ import { locales } from "@/lib/sitemap-data";
 import LabCalculatorForm from "../../../calculators/lab-calculator/LabCalculatorForm";
 
 type LabReferencePageProps = {
-  params: { locale: string; test: string };
+  params: Promise<{ locale: string; test: string }>;
 };
 
 export function generateStaticParams() {
@@ -18,7 +18,8 @@ export function generateStaticParams() {
   );
 }
 
-export async function generateMetadata({ params }: LabReferencePageProps): Promise<Metadata> {
+export async function generateMetadata(props: LabReferencePageProps): Promise<Metadata> {
+  const params = await props.params;
   const test = getLabReferenceTest(params.test);
   if (!test) return {};
 
@@ -45,7 +46,8 @@ export async function generateMetadata({ params }: LabReferencePageProps): Promi
   });
 }
 
-export default function LabReferencePage({ params }: LabReferencePageProps) {
+export default async function LabReferencePage(props: LabReferencePageProps) {
+  const params = await props.params;
   const test = getLabReferenceTest(params.test);
   if (!test) notFound();
 

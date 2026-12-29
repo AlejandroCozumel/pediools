@@ -6,7 +6,8 @@ import { getSeoMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-export const generateMetadata = async ({ params }: { params: { locale?: string } }): Promise<Metadata> => {
+export const generateMetadata = async (props: { params: Promise<{ locale?: string }> }): Promise<Metadata> => {
+  const params = await props.params;
   const locale = params?.locale || "en";
   const t = await getTranslations({ locale, namespace: "LabCalculator" });
   return getSeoMetadata({
@@ -22,7 +23,13 @@ export const generateMetadata = async ({ params }: { params: { locale?: string }
   });
 };
 
-export default function PremiumLabCalculatorPage({ params: { locale = "en" } }: { params: { locale?: string } }) {
+export default async function PremiumLabCalculatorPage(props: { params: Promise<{ locale?: string }> }) {
+  const params = await props.params;
+
+  const {
+    locale = "en"
+  } = params;
+
   const url = `https://www.pedimath.com/${locale}/calculators/lab-calculator`;
   const title = locale === "es" ? "Calculadora de referencia de laboratorio pediatrico" : "Pediatric Lab Reference Calculator";
   return (

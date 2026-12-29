@@ -6,11 +6,12 @@ import { getSeoMetadata } from "@/lib/seo";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-export const generateMetadata = async ({
-  params,
-}: {
-  params: { locale?: string };
-}): Promise<Metadata> => {
+export const generateMetadata = async (
+  props: {
+    params: Promise<{ locale?: string }>;
+  }
+): Promise<Metadata> => {
+  const params = await props.params;
   const locale = params?.locale || "en";
 
   return getSeoMetadata({
@@ -25,11 +26,17 @@ export const generateMetadata = async ({
   });
 };
 
-export default async function ChartsIndex({
-  params: { locale = "en" },
-}: {
-  params: { locale?: string };
-}) {
+export default async function ChartsIndex(
+  props: {
+    params: Promise<{ locale?: string }>;
+  }
+) {
+  const params = await props.params;
+
+  const {
+    locale = "en"
+  } = params;
+
   const cdc = await getTranslations({ locale, namespace: "CDCChartPage" });
   const infant = await getTranslations({ locale, namespace: "InfantCDCChartPage" });
   const intergrowth = await getTranslations({ locale, namespace: "IntergrowthChartPage" });

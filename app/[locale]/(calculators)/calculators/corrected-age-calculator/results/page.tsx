@@ -6,11 +6,17 @@ import { getSeoMetadata } from "@/lib/seo";
 import { getBreadcrumbSchema } from "@/lib/structured-data";
 import { CorrectedAgeResults } from "./CorrectedAgeResults";
 const route = "/calculators/corrected-age-calculator/results";
-export async function generateMetadata({
-  params: { locale },
-}: {
-  params: { locale: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ locale: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
+
+  const {
+    locale
+  } = params;
+
   const t = await getTranslations({
     locale,
     namespace: "CorrectedAgeCalculator",
@@ -37,11 +43,17 @@ export async function generateMetadata({
   delete other.referrer;
   return { ...metadata, other, referrer: "no-referrer" };
 }
-export default async function CorrectedAgeResultsPage({
-  params: { locale },
-}: {
-  params: { locale: string };
-}) {
+export default async function CorrectedAgeResultsPage(
+  props: {
+    params: Promise<{ locale: string }>;
+  }
+) {
+  const params = await props.params;
+
+  const {
+    locale
+  } = params;
+
   const t = await getTranslations({
     locale,
     namespace: "CorrectedAgeCalculator",
