@@ -17,5 +17,13 @@
     "run_worker_first": ["/*", "!/_next/static/*"]
   },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "pedimath-web" }],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Routes, not custom domains: they sit in front of the zone's proxied DNS records, so the
+  // Worker answers every request and removing them falls back to whatever DNS points at.
+  // pedimath.com only redirects to www (cloudflare/worker.ts).
+  "routes": [
+    { "pattern": "www.pedimath.com/*", "zone_name": "pedimath.com" },
+    { "pattern": "pedimath.com/*", "zone_name": "pedimath.com" }
+  ],
+  "workers_dev": false
 }
